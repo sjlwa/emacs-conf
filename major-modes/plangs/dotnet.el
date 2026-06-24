@@ -1,4 +1,6 @@
-;;; -*- lexical-binding: t -*-
+;;; dotnet.el --- dotnet config -*- lexical-binding: t -*-
+;;; Commentary:
+;;; Code:
 
 (add-to-list 'load-path "~/dev/dotnet-plus")
 (require 'dotnet-plus)
@@ -69,3 +71,7 @@
 ;;   (interactive)
 ;;   (let ((compilation-buffer (call-command-as-compilation "dotnet" args "*dotnet-compilation*")))
 ;;     (display-buffer compilation-buffer '(display-buffer-pop-up-frame))))
+
+(provide 'dotnet)
+
+;;; dotnet.el ends here

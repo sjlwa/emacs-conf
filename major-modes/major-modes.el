@@ -1,4 +1,4 @@
-;;; languages --- programming languages configuration -*- lexical-binding: t; -*-
+;;; major-modes.el ---  major modes configuration -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
@@ -12,19 +12,20 @@
         (json "https://github.com/tree-sitter/tree-sitter-json")
         (toml "https://github.com/tree-sitter/tree-sitter-toml")))
 
-(load "~/dev/emacs-conf/major-modes/c-cpp.el" nil t)
-(load "~/dev/emacs-conf/major-modes/dart.el" nil t)
-(load "~/dev/emacs-conf/major-modes/dotnet.el" nil t)
-(load "~/dev/emacs-conf/major-modes/golang.el" nil t)
-(load "~/dev/emacs-conf/major-modes/java.el" nil t)
-(load "~/dev/emacs-conf/major-modes/js-ts.el" nil t)
+(add-to-list 'load-path "~/dev/emacs-conf/major-modes/plangs/")
+
+(require 'c-cpp)
+(require 'dotnet)
+(require 'javascript)
+(require 'php)
+(require 'python)
+(require 'rust)
+
 (load "~/dev/emacs-conf/major-modes/markdown.el" nil t)
 ;; (load "~/dev/emacs-conf/major-modes/makefile.el" nil t)
-(load "~/dev/emacs-conf/major-modes/php.el" nil t)
 (load "~/dev/emacs-conf/major-modes/plantuml.el" nil t)
-(load "~/dev/emacs-conf/major-modes/python.el" nil t)
 (load "~/dev/emacs-conf/major-modes/web.el" nil t)
-(load "~/dev/emacs-conf/major-modes/zig.el" nil t)
+(load "~/dev/emacs-conf/major-modes/yaml.el" nil t)
 
 (add-to-list 'auto-mode-alist '("\\.tf?\\'" . hcl-mode))
 (add-to-list 'auto-mode-alist '("\\Dockerfile\\'" . dockerfile-ts-mode))
@@ -34,6 +35,6 @@
 
 (add-hook 'emacs-lisp-mode-hook #'flymake-mode)
 
-(provide 'languages)
+(provide 'major-modes)
 
-;;; languages.el ends here
+;;; major-modes.el ends here

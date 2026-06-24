@@ -1,0 +1,30 @@
+;;; javascript.el --- javascript config -*- lexical-binding: t -*-
+;;; Code:
+
+(require 'js-comint)
+
+;; (require 'treesit-predicate-rewrite)
+;; (load
+;;  "/home/sjlwa/.emacs.d/elpa/tree-sitter-20220212.1632/treesit-predicate-rewrite.el"
+;;  nil nil nil t)
+
+
+(add-to-list 'treesit-language-source-alist
+             '(javascript "https://github.com/tree-sitter/tree-sitter-javascript"
+                          "master" "src"))
+
+;; (add-to-list 'auto-mode-alist '("\\.js\\'" . js-ts-mode))
+;; (add-to-list 'auto-mode-alist '("\\.mjs\\'" . js-ts-mode))
+
+;; (add-hook 'js2-mode-hook 'skewer-mode)
+
+(add-hook 'js-ts-mode-hook
+        '(lambda ()
+          (local-set-key (kbd "C-c C-c") 'js-send-buffer)))
+
+(bye-buffers-hide '("*jsts"))
+
+(provide 'javascript)
+
+;;; javascript.el ends here
+
