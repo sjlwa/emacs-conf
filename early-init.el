@@ -25,6 +25,8 @@
 
 (init-config)
 
+(setq-default emacs-load-source 'emacs)
+
 ;; (setq inhibit-messages t)
 ;; (load "~/dev/emacs-conf/major-modes/image.el" nil inhibit-messages)
 

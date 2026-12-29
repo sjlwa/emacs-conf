@@ -41,27 +41,6 @@
   (if (bound-and-true-p eglot-mode)
       (eglot-format)))
 
-(defun sjlwa/ps-kill ()
-  "Search and kill process"
-  (interactive)
-
-  (require 's)
-  (sjlwa/resize-minibuffer-full-window)
-
-  (with-temp-buffer
-    (call-process "ps" nil t nil "-eo" "user,pid,args")
-    (let* ((ps (completing-read "kill -9 ? " (s-split "\n" (buffer-string))))
-           (ps-cols (split-string ps))
-           (pid (nth 1 ps-cols))
-           (pname (last ps-cols))
-           (confirm (completing-read (message "Are you sure to kill %S? " pname) '("No" "Yes"))))
-
-      (when (string= confirm "Yes")
-        (call-process "kill" nil nil nil "-9" pid)
-        (kill-emacs)))))
-
-(defalias 'pskill 'sjlwa/ps-kill)
-
 (defalias 'open 'find-file)
 
 ;; (defun org-insert-src-block (src-code-type)

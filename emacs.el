@@ -19,7 +19,7 @@
 
 (require 'languages)
 (require 'mc)
-
+(require 'pskill)
 
 (setq esup-depth 0)
 (defun esup-define-init ()

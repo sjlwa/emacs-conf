@@ -26,13 +26,6 @@
     (error
      (princ (format "Error %s: %S\n" filename err)))))
 
-(defun sjlwa/resize-minibuffer-full-window ()
-  "Set window size of minibuffer to its max size"
-  (delete-other-windows)
-  (let ((minibuffer-window (minibuffer-window)))
-    (select-window minibuffer-window)
-    (window-resize minibuffer-window (frame-height))))
-
 (defun merge-alists-simple (&rest alists)
   "Combine multiple ALISTS keeping duplicates."
   (apply #'append alists))
