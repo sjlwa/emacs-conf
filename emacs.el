@@ -36,15 +36,28 @@
   (load-theme 'nojma t))
 
 (defun start-terminal-clipboard ()
+  (advice-remove 'gui-select-text #'start-terminal-clipboard-advice)
+  (advice-remove 'gui-selection-value #'start-terminal-clipboard-advice)
   (require 'clipetty)
   (require 'xclip)
-  (global-clipetty-mode)
-  (xclip-mode)
-  (normal-erase-is-backspace-mode 0)
-  (run-with-idle-timer 0.5 nil #'diff-hl-margin-mode 1))
+  (global-clipetty-mode 1)
+  (xclip-mode 1)
+  (dolist (buffer (buffer-list))
+    (with-current-buffer buffer
+      (clipetty-mode 1))))
+
+(defun start-terminal-clipboard-advice (orig &rest args)
+  (start-terminal-clipboard)
+  (apply orig args))
+
+(defun start-terminal-clipboard-lazy ()
+  (advice-add 'gui-select-text :around #'start-terminal-clipboard-advice)
+  (advice-add 'gui-selection-value :around #'start-terminal-clipboard-advice))
 
 (defun start-terminal-system ()
-  (start-terminal-clipboard))
+  (normal-erase-is-backspace-mode 0)
+  (run-with-idle-timer 0.5 nil #'diff-hl-margin-mode 1)
+  (start-terminal-clipboard-lazy))
 
 (defun start-display ()
   (if (display-graphic-p)
