@@ -18,6 +18,7 @@
 (bye-buffers-mode)
 
 (require 'languages)
+(require 'mc)
 
 
 (setq esup-depth 0)

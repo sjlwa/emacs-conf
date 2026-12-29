@@ -40,9 +40,7 @@
   "Bind keys for text selection and expansion."
   (global-set-key (kbd "C-a")   #'mark-whole-buffer)
   (global-set-key (kbd "C-SPC") #'er/expand-region)
-  (global-set-key (kbd "S-SPC") #'er/contract-region)
-  (global-set-key (kbd "C-{")   #'mc/mark-all-in-region)
-  (global-set-key (kbd "C-}")   #'mc/mark-next-like-this))
+  (global-set-key (kbd "S-SPC") #'er/contract-region))
 
 (defun keymap-global-bind-general ()
   "Bind keys for general actions and commands."
