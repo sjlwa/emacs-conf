@@ -1,12 +1,12 @@
 ;; -*- lexical-binding: t; -*-
 
-;; temporarily increase `gc-cons-hold' when loading to speed up startup.
+;; temporarily increase `gc-cons-threshold' when loading to speed up startup.
 (setq gc-cons-threshold most-positive-fixnum
       read-process-output-max (* 1024 1024))
 
 (add-hook 'after-init-hook
           #'(lambda ()
-              (setq gc-cons-threshold 800000
+              (setq gc-cons-threshold (* 64 1024 1024)
                     read-process-output-max 65536)))
 
 (setenv "LSP_USE_PLISTS" "true")

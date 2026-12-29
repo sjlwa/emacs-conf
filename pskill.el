@@ -23,10 +23,8 @@
 Since 'EMACS' may load with -Q, it requires to load essential features only."
   (unless (and (default-boundp 'emacs-load-source)
                (eq (default-value 'emacs-load-source) 'emacs))
-    (setq gc-cons-threshold most-positive-fixnum read-process-output-max (* 1024 1024))
-    (add-hook 'after-init-hook
-              #'(lambda ()
-                  (setq gc-cons-threshold 800000 read-process-output-max 65536)))
+    (setq gc-cons-threshold (* 64 1024 1024)
+          read-process-output-max 65536)
     (fido-vertical-mode)))
 
 (pskill-load-dependencies)

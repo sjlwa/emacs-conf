@@ -62,7 +62,8 @@
   (add-hook 'prog-mode-hook 'hs-minor-mode)
   (fset 'yes-or-no-p 'y-or-n-p)
   (add-to-list 'same-window-buffer-names "*compilation*")
-  (pixel-scroll-precision-mode 1) ;; Doesn't work when lsp-mode is active??
+  (when (or (daemonp) (display-graphic-p))
+    (pixel-scroll-precision-mode 1)) ;; Doesn't work when lsp-mode is active??
   )
 
 (provide 'initializers)

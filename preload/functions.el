@@ -50,11 +50,10 @@
     buf))
 
 (defun mode-line-toggle-based-on-mode ()
-  "Toggle the visibility of the mode line based on the buffer's mode."
-  (if (and (daemonp) (derived-mode-p 'eshell-mode))
-      (setq mode-line-format nil)
-    (setq mode-line-format (default-value 'mode-line-format)))
-  (force-mode-line-update))
+  "Hide the mode line in eshell buffers when running as a daemon."
+  (when (and (daemonp) (derived-mode-p 'eshell-mode))
+    (setq mode-line-format nil)
+    (force-mode-line-update)))
 
 (provide 'functions)
 

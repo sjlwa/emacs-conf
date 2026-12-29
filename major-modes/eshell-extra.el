@@ -59,8 +59,8 @@
 (defun eshell-define-init ()
   ;;(setq eshell-prompt-function 'sjlwa-eshell-prompt)
   ;;(setq eshell-highlight-prompt nil)
-  (add-hook 'eshell-mode-hook 'eshell-init-setup)
-  (add-hook 'after-change-major-mode-hook 'mode-line-toggle-based-on-mode))
+  (add-hook 'eshell-mode-hook #'eshell-init-setup)
+  (add-hook 'eshell-mode-hook #'mode-line-toggle-based-on-mode))
 
 (defun eshell-is-running ()
   "Check if there are buffers with names starting with *eshell*"
