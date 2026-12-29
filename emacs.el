@@ -2,9 +2,6 @@
 ;;; Commentary:
 ;;; Code:
 
-(require 'clipetty)
-(require 'xclip)
-
 (require 'commands)
 (require 'dired-extra)
 (require 'org-extra)
@@ -17,7 +14,7 @@
 (require 'bye-buffers-list)
 (bye-buffers-mode)
 
-(require 'languages)
+(require 'major-modes)
 (require 'mc)
 (require 'pskill)
 
@@ -30,25 +27,30 @@
 
 (add-hook 'after-init-hook #'init-interactive-modes)
 (add-hook 'after-init-hook #'keymap-global-load)
-(add-hook 'after-init-hook #'global-diff-hl-mode)
+(add-hook 'after-init-hook
+          (lambda ()
+            (run-with-idle-timer 0.5 nil #'global-diff-hl-mode)))
+
 
 (defun start-window-system ()
   (load-theme 'nojma t))
 
 (defun start-terminal-clipboard ()
+  (require 'clipetty)
+  (require 'xclip)
   (global-clipetty-mode)
   (xclip-mode)
   (normal-erase-is-backspace-mode 0)
-  (diff-hl-margin-mode 1))
+  (run-with-idle-timer 0.5 nil #'diff-hl-margin-mode 1))
 
 (defun start-terminal-system ()
   (start-terminal-clipboard))
 
 (defun start-display ()
-  (make-thread (lambda ()
-		 (if (display-graphic-p)
-		     (start-window-system)
-		   (start-terminal-system)))))
+  (if (display-graphic-p)
+      (start-window-system)
+    (start-terminal-system)))
+
 
 (add-hook 'after-init-hook #'start-display)
 

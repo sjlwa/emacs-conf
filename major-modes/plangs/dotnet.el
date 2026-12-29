@@ -3,7 +3,6 @@
 ;;; Code:
 
 (add-to-list 'load-path "~/dev/dotnet-plus")
-(require 'dotnet-plus)
 
 (defun eshell/dotnet (&rest params)
   "A custom Eshell function for running 'dotnet' commands as a compilation."
@@ -25,6 +24,7 @@
     (save-buffer)))
 
 (defun dotnet-initialize-modes ()
+  (require 'dotnet-plus)
   (flymake-mode)
   (global-company-mode)
   (electric-indent-mode)

@@ -4,8 +4,6 @@
 
 ;;; -*- lexical-binding: t -*-
 
-(require 'treesit-auto)
-
 (setq treesit-language-source-alist
       '((bash "https://github.com/tree-sitter/tree-sitter-bash")
         (elisp "https://github.com/Wilfred/tree-sitter-elisp")

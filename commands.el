@@ -1,9 +1,8 @@
 ;;; package --- commands -*- lexical-binding: t -*-
 
-(require 'vc-git)
-
 (defun sjlwa/find-file ()
   (interactive)
+  (require 'vc-git)
   (if (not (eq (vc-git-root default-directory) nil))
       (call-interactively 'project-find-file)
     (call-interactively 'ido-find-file)))

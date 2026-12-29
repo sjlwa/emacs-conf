@@ -1,8 +1,6 @@
 ;;; javascript.el --- javascript config -*- lexical-binding: t -*-
 ;;; Code:
 
-(require 'js-comint)
-
 ;; (require 'treesit-predicate-rewrite)
 ;; (load
 ;;  "/home/sjlwa/.emacs.d/elpa/tree-sitter-20220212.1632/treesit-predicate-rewrite.el"
@@ -18,9 +16,11 @@
 
 ;; (add-hook 'js2-mode-hook 'skewer-mode)
 
-(add-hook 'js-ts-mode-hook
-        '(lambda ()
-          (local-set-key (kbd "C-c C-c") 'js-send-buffer)))
+(defun javascript-mode-init ()
+  (require 'js-comint)
+  (local-set-key (kbd "C-c C-c") 'js-send-buffer))
+
+(add-hook 'js-ts-mode-hook #'javascript-mode-init)
 
 (bye-buffers-hide '("*jsts"))
 

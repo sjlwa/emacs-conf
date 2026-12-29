@@ -1,8 +1,5 @@
 ;;; eshell-extra --- eshell configuration -*- lexical-binding: t -*-
 
-(require 'esh-autosuggest)
-(require 'esh-help)
-
 (defalias 'terminal 'eshell)
 
 (defun eshell/clear ()
@@ -45,6 +42,8 @@
   (define-key eshell-mode-map (kbd "C-S-t") 'sjlwa/open-eshell-tab-new))
 
 (defun eshell-init-setup ()
+  (require 'esh-autosuggest)
+  (require 'esh-help)
   (eshell-load-keymap)
   (company-mode -1)
   ;; (setq esh-autosuggest-use-company-map t)
