@@ -16,9 +16,15 @@
 (add-to-list 'load-path "~/dev/emacs-conf/major-modes/")
 (add-to-list 'load-path "~/dev/bye-buffers/")
 
-(require 'packages)
+(setq package-enable-at-startup nil
+      package-quickstart t)
 
-(setq package-quickstart t)
+(unless (load (expand-file-name "package-quickstart" user-emacs-directory) t t)
+  (setq package-enable-at-startup t
+        package-quickstart nil))
+
+(with-eval-after-load 'package
+  (require 'packages))
 
 (require 'initializers)
 (require 'functions)

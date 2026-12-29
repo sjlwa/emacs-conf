@@ -19,7 +19,6 @@
   (setq tooltip-delay 0.1
         eldoc-idle-delay 0.1
         auth-source-save-behavior nil
-        package-enable-at-startup t
         backup-directory-alist '(("." . "~/.emacs.d/backups"))
         auto-save-file-name-transforms `((".*" "~/.emacs.d/auto-saved-files/" t)))
 
@@ -60,7 +59,7 @@
   (global-goto-address-mode +1)
   (electric-pair-mode t)
   (add-hook 'prog-mode-hook 'hs-minor-mode)
-  (fset 'yes-or-no-p 'y-or-n-p)
+  (setq use-short-answers t)
   (add-to-list 'same-window-buffer-names "*compilation*")
   (when (or (daemonp) (display-graphic-p))
     (pixel-scroll-precision-mode 1)) ;; Doesn't work when lsp-mode is active??

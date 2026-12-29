@@ -1,7 +1,5 @@
 ;;; package --- functions -*- lexical-binding: t -*-
 
-(require 'subr-x)
-
 (defun current-git-branch ()
   "Get the current branch name of the current repository."
   (with-temp-buffer
