@@ -17,6 +17,9 @@
 (add-to-list 'load-path "~/dev/bye-buffers/")
 
 (require 'packages)
+
+(setq package-quickstart t)
+
 (require 'initializers)
 (require 'functions)
 (require 'ifunctions)

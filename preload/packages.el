@@ -22,6 +22,7 @@
     (rainbow-delimiters . t)
     (auto-sudoedit-mode . t)
     (marginalia . nil)
+    (breadcrumb . t)
 
     ;; languages
     (csproj-mode . t)
@@ -30,7 +31,9 @@
     (lsp-pyright . nil)
     (js2-mode . t)
     (jtsx . t)
+    (markdown-mode . t)
     (omnisharp . nil)
+    (typst-ts-mode . t)
     (web-mode . t)
 
     ;; ide
@@ -51,6 +54,7 @@
     (js-comint . t)
     (llm-ollama . nil)
     (lsp-mode . t)
+    (olivetti . t)
     (lsp-sonarlint . t)
     (lsp-ui . t)
     (skewer-mode . nil)
