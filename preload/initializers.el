@@ -1,6 +1,8 @@
 ;;; package --- initializers -*- lexical-binding: t -*-
 ;;; Code:
 
+(defvar default-file-name-handler-alist file-name-handler-alist)
+
 (defun init-config ()
   ;; Startup behaviour
   (setq inhibit-startup-screen t
@@ -11,7 +13,6 @@
         vc-follow-symlinks t
         initial-major-mode 'fundamental-mode)
 
-  (defvar default-file-name-handler-alist file-name-handler-alist)
   (setq file-name-handler-alist nil)
 
   ;; misc
@@ -30,6 +31,14 @@
   (put 'upcase-region 'disabled nil)
 
   (add-hook 'overwrite-mode-hook (lambda () (setq overwrite-mode nil))))
+
+(defun restore-init-config ()
+  "Restore settings temporarily changed during startup."
+  (setq file-name-handler-alist
+        (delete-dups
+         (append file-name-handler-alist
+                 default-file-name-handler-alist)))
+  (setq inhibit-compacting-font-caches nil))
 
 (defun set-default-window/frame-config ()
     "Sets the default frame (Use in case not loading from .Xresources)."

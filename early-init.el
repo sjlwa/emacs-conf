@@ -23,6 +23,8 @@
 (require 'keymaps)
 (require 'icomplete-extra)
 
+(add-hook 'after-init-hook #'restore-init-config)
+
 (init-config)
 
 (setq-default emacs-load-source 'emacs)
