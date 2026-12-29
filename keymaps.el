@@ -26,7 +26,9 @@
   (keymap-global-set "C-S-k"         #'xahlee/delete-line-backward)
   ;; (define-key input-decode-map "\C-h" [C-backspace])
   (global-set-key [backtab] 'sjlwa/tab)
-  (global-set-key "\t" 'indent-rigidly))
+  (global-set-key "\t" 'indent-rigidly)
+  (keymap-global-set "M-h" #'backward-sexp)
+  (keymap-global-set "M-l" #'forward-sexp))
 
 (defun keymap-global-bind-visual ()
   "Bind keys for text scaling and visibility toggles."
