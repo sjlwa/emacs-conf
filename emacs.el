@@ -10,11 +10,33 @@
 (require 'clipboard)
 (require 'eglot-extra)
 
-(require 'bye-buffers)
-(require 'bye-buffers-list)
-(bye-buffers-mode)
+(defvar init-bye-buffers-pending-hide nil)
+
+(defun bye-buffers-hide (patterns)
+  (setq init-bye-buffers-pending-hide
+        (append init-bye-buffers-pending-hide patterns)))
 
 (require 'major-modes)
+
+(defun init-bye-buffers ()
+  (advice-remove 'switch-to-prev-buffer #'init-bye-buffers-advice)
+  (advice-remove 'switch-to-next-buffer #'init-bye-buffers-advice)
+  (require 'bye-buffers)
+  (require 'bye-buffers-list)
+  (when init-bye-buffers-pending-hide
+    (bye-buffers-hide init-bye-buffers-pending-hide)
+    (setq init-bye-buffers-pending-hide nil))
+  (bye-buffers-mode))
+
+(defun init-bye-buffers-advice (orig &rest args)
+  (init-bye-buffers)
+  (apply orig args))
+
+(defun init-bye-buffers-lazy ()
+  (advice-add 'switch-to-prev-buffer :around #'init-bye-buffers-advice)
+  (advice-add 'switch-to-next-buffer :around #'init-bye-buffers-advice))
+
+(init-bye-buffers-lazy)
 (require 'mc)
 (require 'pskill)
 
