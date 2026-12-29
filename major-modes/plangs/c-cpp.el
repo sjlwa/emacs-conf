@@ -2,10 +2,11 @@
 ;;; Commentary:
 ;;; Code:
 
-(append treesit-language-source-alist
-        '(c "https://github.com/tree-sitter/tree-sitter-c")
-        '(cmake "https://github.com/uyha/tree-sitter-cmake")
-        '(make "https://github.com/alemuller/tree-sitter-make"))
+(setq treesit-language-source-alist
+      (append treesit-language-source-alist
+              '((c "https://github.com/tree-sitter/tree-sitter-c")
+                (cmake "https://github.com/uyha/tree-sitter-cmake")
+                (make "https://github.com/alemuller/tree-sitter-make"))))
 
 (add-to-list 'auto-mode-alist '("\\.c\\'" . c-ts-mode))
 (add-to-list 'auto-mode-alist '("\\.h\\'" . c-ts-mode))
