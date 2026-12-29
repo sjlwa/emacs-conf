@@ -2,8 +2,9 @@
 ;;; Commentary:
 ;;; Code:
 
-(add-to-list 'treesit-language-source-alist
-             '(rust "https://github.com/tree-sitter/tree-sitter-rust"))
+(setq treesit-language-source-alist
+      (append treesit-language-source-alist
+              '((rust "https://github.com/tree-sitter/tree-sitter-rust"))))
 
 (add-to-list 'auto-mode-alist '("\\.rs\\'" . rust-ts-mode))
 

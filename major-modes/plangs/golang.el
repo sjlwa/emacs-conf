@@ -2,9 +2,10 @@
 ;;; Commentary:
 ;;; -*- lexical-binding: t -*-
 
-(add-to-list 'treesit-language-source-alist
-        '(go "https://github.com/tree-sitter/tree-sitter-go")
-        '(gomod "https://github.com/camdencheek/tree-sitter-go-mod"))
+(setq treesit-language-source-alist
+      (append treesit-language-source-alist
+              '((go "https://github.com/tree-sitter/tree-sitter-go")
+                (gomod "https://github.com/camdencheek/tree-sitter-go-mod"))))
 
 (add-to-list 'auto-mode-alist '("\\.go\\'" . go-ts-mode))
 (add-to-list 'auto-mode-alist '("\\.mod\\'" . go-mod-ts-mode))

@@ -2,8 +2,9 @@
 ;;; Commentary:
 ;;; Code:
 
-(add-to-list 'treesit-language-source-alist
-             '(php "https://github.com/tree-sitter/tree-sitter-php"))
+(setq treesit-language-source-alist
+      (append treesit-language-source-alist
+              '((php "https://github.com/tree-sitter/tree-sitter-php"))))
 
 ;; (add-to-list 'auto-mode-alist '("\\.php?\\'" . web-mode))
 (add-to-list 'auto-mode-alist '("\\.php?\\'" . php-ts-mode))

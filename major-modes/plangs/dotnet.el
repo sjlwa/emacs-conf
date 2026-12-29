@@ -34,8 +34,9 @@
         tab-width 4
         evil-shift-width 4))
 
-(add-to-list 'treesit-language-source-alist
-             '(csharp "https://github.com/tree-sitter/tree-sitter-c-sharp"))
+(setq treesit-language-source-alist
+      (append treesit-language-source-alist
+              '((csharp "https://github.com/tree-sitter/tree-sitter-c-sharp"))))
 
 (add-to-list 'auto-mode-alist '("\\.cshtml\\'" . web-mode))
 (add-to-list 'auto-mode-alist '("\\.cs\\'" . csharp-ts-mode))

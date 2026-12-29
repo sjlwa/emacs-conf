@@ -7,9 +7,10 @@
 ;;  nil nil nil t)
 
 
-(add-to-list 'treesit-language-source-alist
-             '(javascript "https://github.com/tree-sitter/tree-sitter-javascript"
-                          "master" "src"))
+(setq treesit-language-source-alist
+      (append treesit-language-source-alist
+              '((javascript "https://github.com/tree-sitter/tree-sitter-javascript"
+                            "master" "src"))))
 
 ;; (add-to-list 'auto-mode-alist '("\\.js\\'" . js-ts-mode))
 ;; (add-to-list 'auto-mode-alist '("\\.mjs\\'" . js-ts-mode))

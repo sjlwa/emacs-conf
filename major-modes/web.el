@@ -1,9 +1,11 @@
 ;;; -*- lexical-binding: t -*-
 
 (defun load-lang--web ()
-  (append treesit-language-source-alist
-          '(css "https://github.com/tree-sitter/tree-sitter-css")
-          '(html "https://github.com/tree-sitter/tree-sitter-html"))
+  (setq treesit-language-source-alist
+        (append treesit-language-source-alist
+                '((scss "https://github.com/tree-sitter-grammars/tree-sitter-scss")
+                  (css "https://github.com/tree-sitter/tree-sitter-css")
+                  (html "https://github.com/tree-sitter/tree-sitter-html"))))
 
   (add-to-list 'auto-mode-alist '("\\.html?\\'" . web-mode))
 

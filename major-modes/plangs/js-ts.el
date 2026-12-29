@@ -1,8 +1,10 @@
 ;;; -*- lexical-binding: t -*-
 
 (defun load-lang--typescript ()
-  (add-to-list 'treesit-language-source-alist '(tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src"))
-  (add-to-list 'treesit-language-source-alist '(typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src"))
+  (setq treesit-language-source-alist
+        (append treesit-language-source-alist
+                '((tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src")
+                  (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src"))))
 
   (add-to-list 'auto-mode-alist '("\\.ts\\'" . jtsx-typescript-mode))
   (add-to-list 'auto-mode-alist '("\\.tsx\\'" . jtsx-tsx-mode))
@@ -21,8 +23,9 @@
   (bye-buffers-hide '("ts-ls")))
 
 (defun language-configure-astro ()
-  (add-to-list 'treesit-language-source-alist
-               '(astro "https://github.com/virchau13/tree-sitter-astro"))
+  (setq treesit-language-source-alist
+        (append treesit-language-source-alist
+                '((astro "https://github.com/virchau13/tree-sitter-astro"))))
 
   (add-to-list 'auto-mode-alist '("\\.astro\\'" . astro-ts-mode))
   ;; (add-hook 'astro-ts-mode-hook
