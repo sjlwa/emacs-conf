@@ -12,17 +12,11 @@
 
 (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
 
-;; (add-hook 'python-ts-mode-hook 'lsp-deferred)
-
-;; (add-hook 'python-ts-mode-hook 'eglot)
-;; (eval-after-load 'python-ts-mode
-;;   '(setq lsp-pyright-typechecking-mode "strict"))
-
-;; (add-hook 'python-mode-hook 'eglot)
-;;(eval-after-load 'python-mode
-;;  '(setq lsp-pyright-typechecking-mode "strict"))
-
-;; (bye-buffers-hide '("pylsp" "pyright"))
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '((python-base-mode :language-id "python")
+                 .
+                 ("rass" "--" "ty" "server" "--" "ruff" "server"))))
 
 (provide 'python-config)
 
